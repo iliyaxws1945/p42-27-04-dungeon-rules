@@ -118,7 +118,7 @@ y = 9   ##########
 |---|---|---|---|---|
 | 1 | `Combat.cs` | `PlayerAttacks` | Награда `player.AddGold(monster.Reward)` выдавалась при каждом ударе, а не только при убийстве монстра | Перенесли `player.AddGold(monster.Reward);` внутрь условия `if (!monster.IsAlive)` |
 | 2 | `Shop.cs` | `Buy` | Перед списанием золота не проверялось, заполнена ли сумка (`player.Bag.IsFull`), из-за чего списывалось золото при полной сумке | Добавили проверку `if (player.Bag.IsFull) return "В сумке нет места.";` перед `player.SpendGold(item.Price)` |
-| 3 | | | | |
+| 3 | `Game.cs` | `MonstersTurn` | Не проверялось, жив ли монстр (`monster.IsAlive`), поэтому убитые монстры продолжали бить игрока | Добавили в цикл `if (!monster.IsAlive) continue;` |
 | 4 | | | | |
 
 ## Как выполнить
